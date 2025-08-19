@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <title>Kraken.io</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="app">
+    <div id="menu" class="panel">
+      <h1>🐙 Kraken.io</h1>
+      <button id="btnPlay">Start</button>
+      <button id="btnOnline">Online</button>
+      <button id="btnDaily">Dagelijkse Uitdagingen</button>
+      <button id="btnShop">Shop</button>
+      <button id="btnHighscores">Highscores</button>
+      <button id="btnSettings">Instellingen</button>
+      <div class="coins">💰 <span id="coinCount">0</span></div>
+      <footer><small>2D Mobile Prototype – v1.0</small></footer>
+    </div>
+
+    <div id="difficulty" class="panel hidden">
+      <h2>Moeilijkheidsgraad</h2>
+      <button data-diff="easy">Easy</button>
+      <button data-diff="normal">Normal</button>
+      <button data-diff="hard">Hard</button>
+      <button class="secondary" id="btnBackFromDiff">Terug</button>
+    </div>
+
+    <div id="online" class="panel hidden">
+      <h2>Online</h2>
+      <div class="row">
+        <button id="btnFfa">Free-for-All</button>
+        <button id="btnTeams" disabled>Team Battle (binnenkort)</button>
+      </div>
+      <div class="row">
+        <input id="roomInput" placeholder="Room code (optioneel)" />
+        <button id="btnPrivate">Private Room</button>
+      </div>
+      <div class="row">
+        <button class="secondary" id="btnBackFromOnline">Terug</button>
+      </div>
+      <p class="note">Online is peer-veiligheid-light (prototype). Voor productie: server-autoritatief.</p>
+    </div>
+
+    <div id="shop" class="panel hidden">
+      <h2>Shop</h2>
+      <div class="shop-grid" id="shopItems"></div>
+      <button class="secondary" id="btnBackFromShop">Terug</button>
+    </div>
+
+    <div id="highscores" class="panel hidden">
+      <h2>Highscores</h2>
+      <div class="tabs">
+        <button data-tab="local" class="active">Lokaal</button>
+        <button data-tab="online" id="btnTabOnline">Online</button>
+      </div>
+      <div id="scoresLocal"></div>
+      <div id="scoresOnline" class="hidden">Verbind met server voor online scores.</div>
+      <button class="secondary" id="btnBackFromScores">Terug</button>
+    </div>
+
+    <div id="settings" class="panel hidden">
+      <h2>Instellingen</h2>
+      <label><input type="checkbox" id="musicToggle" checked/> Muziek</label>
+      <label><input type="checkbox" id="sfxToggle" checked/> Geluiden</label>
+      <label>Besturing:
+        <select id="controlMode">
+          <option value="joystick">Joystick</option>
+          <option value="swipe">Swipe</option>
+        </select>
+      </label>
+      <label>Graphics:
+        <select id="graphics">
+          <option value="low">Licht</option>
+          <option value="medium" selected>Standaard</option>
+          <option value="high">High</option>
+        </select>
+      </label>
+      <button class="secondary" id="btnBackFromSettings">Terug</button>
+    </div>
+
+    <div id="daily" class="panel hidden">
+      <h2>Dagelijkse uitdagingen</h2>
+      <ul id="dailyList"></ul>
+      <button class="secondary" id="btnBackFromDaily">Terug</button>
+    </div>
+
+    <canvas id="game" class="hidden"></canvas>
+
+    <div id="hud" class="hidden">
+      <div class="hud-top">
+        <div>💰 <span id="hudCoins">0</span></div>
+        <div>⭐ <span id="hudScore">0</span></div>
+        <div id="hudMinimap"></div>
+      </div>
+      <div class="hud-bottom">
+        <div id="joystickArea"><div id="stick"></div></div>
+        <div id="powerups">
+          <button class="power" id="btnInk">🌪</button>
+          <button class="power" id="btnTurbo">⚡</button>
+          <button class="power" id="btnMagnet">🧲</button>
+          <button class="power" id="btnGrab">🪝</button>
+        </div>
+      </div>
+      <div id="msg" class="hidden"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
